@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang ="es">
+
+<head>
+     <meta charset="UTF_8">
+    <title> Recomienda peliculas</title>
+</head>
+
+<body>
+    <h1> Recomienda una pelicula</h1>
+    <input id="nombre" placeholder="Tu nombre">
+    <input id="pelicula" placeholder="pelicula">
+    <button onclick="enviar()">Enviar</button>
+    <p id="resultado"></p>
+    
+    <script>
+    async function enviar() {
+      const nombre = document.getElementById("nombre").value;
+      const pelicula = document.getElementById("pelicula").value;
+
+      const r = await fetch("http://localhost:3000/api/recomienda", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, pelicula }),
+      });
+
+      const data = await r.json();
+      document.getElementById("resultado").textContent = data.mensaje;
+    }
+  </script>
+
+</body>
+</html>
